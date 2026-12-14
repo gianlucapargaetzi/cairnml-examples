@@ -18,7 +18,7 @@ Needs your GitHub account and the GitHub App steps by hand (steps 3 and 4).
 - [ ] Side panel → **Credentials**: one **empty** row (App "–", Owner you, Project `examples`, red lock) with only the lock button.
 - [ ] Assign your credential: the Access lock turns **green open**; the Credentials table has one row (your App, you, `examples`, green lock, **Last used** filled after **Check now**).
 - [ ] **Check now** reports the repository as readable. Assigning a credential that cannot read it is refused with the reason.
-- [ ] The row's **trash is disabled** (the project `examples` lists it) and its tooltip says so. **More → Make shared** opens the share dialog (no company credential yet: it explains).
+- [ ] The row's **trash is disabled** (the project `examples` lists it) and its tooltip says so. **More → Make shared** opens the share dialog (it explains that a shared repository is read with a company credential, and there is none yet).
 - [ ] **Project settings → Repositories** of `examples` lists it with the green lock and "Added by" you.
 
 ## Database
@@ -26,6 +26,12 @@ Needs your GitHub account and the GitHub App steps by hand (steps 3 and 4).
 - [ ] `repository`: key `github.com/<you>/cairnml-private-demo`, `roles: ["code"]`, `owner` you, `state: "ok"`, `anonymous: false`.
 - [ ] `repository_assignment`: one document (repository, you, `credential` = the App's id, `none_needed` false, `last_used` set after a check).
 - [ ] `share`: one `scope: "projects"` link to `examples` (`inherited: false` when added by hand).
+
+## GitHub Enterprise (optional, only on a server other than github.com)
+- [ ] The App was made on the enterprise server's own page, and its credential has the **API address** `https://<host>/api/v3` (without it the key is refused).
+- [ ] The repository address is `https://<host>/<you>/cairnml-private-demo`; before the assignment READ AS is `not readable`, after it `credential`, exactly as on github.com.
+- [ ] An `origin` in ssh form (`git@<host>:<you>/cairnml-private-demo.git`) runs on an agent in Example 4 (the agent clones over https with the server's token).
+- [ ] Nothing reads the repository before the assignment: a credential that is only listed (or added for everyone by an admin) leaves the lock red.
 
 ## FAIL signs
 - The App's key can be read back anywhere; the lock is green without a credential for a private repository; the trash is enabled while a project lists the repository.

@@ -5,7 +5,7 @@ The agent runs on **this machine**, installed from the local checkout (see `../C
 ## Terminal
 - [ ] `cairnml` is the editable local checkout, with the agent extra; enrolment as an agent succeeds; `cairnml-agent daemon` stays running and prints that it serves its own queue.
 - [ ] `python train.py --epochs 3 --queue <queue>` queues the run and ends; the daemon logs that it took the job, cloned the repository and ran it.
-- [ ] The daemon needed **no Git credential of its own** (no prompt, no token in its config).
+- [ ] The daemon needed **no Git credential of its own** (no prompt, no token in its config), also when `origin` is an ssh address.
 
 ## UI
 - [ ] **Agents & Queues**: this machine is listed; a queue named after the machine plus a suffix exists. The job waits there, then runs on this machine with progress.

@@ -112,6 +112,9 @@ Or in the browser: open [github.com/new](https://github.com/new), enter the name
 
 Then give your App from Example 3 access to it. The server reads a repository only if the App is installed on it, and pushing the dataset also needs the App to be allowed to **write**: its permissions must be **Contents: Read and write** and **Workflows: Read and write** (Example 3, step 3). If your App is read-only, edit it under **Permissions & events** and accept the new permissions on the installation, or the push in step 5 is refused. On GitHub open **Settings → Applications → Installed GitHub Apps**, click **Configure** next to your App, and under **Repository access** add `greenhouse-data` to the selected repositories.
 
+> [!NOTE]
+> **GitHub Enterprise:** do this on your server (`gh repo create` with `GH_HOST=<host>`, or `https://<host>/new`), install the App of your server there, and use `https://<host>/<your-user>/greenhouse-data.git` in step 5. The credential reads the repository only because step 5 assigns it with `remote add --credential`.
+
 > [!CAUTION]
 > The repository, the commits and the pushes of this example exist only to get through the examples. You can delete `greenhouse-data` on GitHub afterwards, and the folders under `$WORK`.
 
@@ -144,9 +147,9 @@ cairnml dataset push --path "$WORK/greenhouse-data"
 - `push` uploads the files to the storage, then publishes the commit.
 
 > [!NOTE]
-> `cairnml dataset create` does all of this in one call and creates the repository for you. The commands are separate here so that each step is visible.
+> `cairnml dataset create` does all of this in one call and creates the repository for you (`cairnml dataset create <host>/<owner>/<name>` on a GitHub Enterprise server, after `gh auth login --hostname <host>`). The commands are separate here so that each step is visible.
 
-After the first push, `cairnml dataset doctor --path "$WORK/greenhouse-data"` checks the repository. It reads the repository with your own git sign-in, so make sure plain git can read it without asking for a password: sign in with `gh auth login`, or use your usual git credential helper. Signed in, and until two GitHub settings are on, it prints `error: 2 check(s) failed: fix them, then run cairnml dataset doctor again`:
+After the first push, `cairnml dataset doctor --path "$WORK/greenhouse-data"` checks the repository. It reads the repository with your own git sign-in, so make sure plain git can read it without asking for a password: sign in with `gh auth login` (`gh auth login --hostname <host>` on GitHub Enterprise), or use your usual git credential helper. Signed in, and until two GitHub settings are on, it prints `error: 2 check(s) failed: fix them, then run cairnml dataset doctor again`:
 
 - `FAIL auto-merge`: on the repository's **Settings → General**, under **Pull Requests**, switch on **Allow auto-merge**.
 - `FAIL branch protection`: on **Settings → Branches**, protect the default branch: require a pull request, block force pushes and deletions.

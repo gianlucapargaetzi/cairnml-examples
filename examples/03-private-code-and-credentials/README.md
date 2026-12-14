@@ -34,6 +34,7 @@ You will make a private repository from the code of [Example 2](../02-cifar10-cl
 - About 15 minutes.
 - The [SDK connected to your server](../00-installation-and-setup), and [Example 1](../01-hello-world) run once, so the project **examples** exists.
 - A GitHub account and [git](https://git-scm.com). The GitHub command line `gh` is optional: where a step uses it, the same step shows the browser way.
+- On a **GitHub Enterprise server** (for example `github.example.org`) instead of github.com, the same steps apply on that server; the notes headed *GitHub Enterprise* say what differs. Nothing in CairnML is chosen by host: a credential reads a repository only when it is assigned to it (step 6). When you create a dataset repository with `cairnml dataset create` (Example 6 shows the long way), name the host in front: `cairnml dataset create <host>/<owner>/<name>`, after `gh auth login --hostname <host>`.
 
 ## Steps
 
@@ -75,6 +76,9 @@ git remote add origin https://github.com/<your-user>/cairnml-private-demo.git
 git push -u origin main
 ```
 
+> [!NOTE]
+> **GitHub Enterprise:** create the repository on your server (`https://<host>/new`, or `gh auth login --hostname <host>` and then `GH_HOST=<host> gh repo create ...`). An `origin` in ssh form (`git@<host>:<your-user>/cairnml-private-demo.git`) is fine for remote jobs: the agent never uses ssh itself, it turns the address into https and asks the server for a read token.
+
 Check: open the repository in a private browser window where you are not signed in. GitHub shows *404 Not Found*, which is what CairnML sees until you finish this example.
 
 ### 3. Create the GitHub App
@@ -92,6 +96,9 @@ This is done on GitHub, in the browser.
 3. Click **Create GitHub App**. Note the **App ID** at the top of the page.
 4. Under **Credentials → Key pairs**, click **"New key"**. Your browser saves a `.pem` file. It is the secret half of the App: keep it, and do not commit it.
 
+> [!NOTE]
+> **GitHub Enterprise:** create the App on your server's own page (`https://<host>/settings/apps/new`), not on github.com. An App made on github.com is unknown to your server, and the other way round.
+
 ### 4. Install the App on the repository, and only on it
 
 1. On the App's page open **Install App** and choose your account.
@@ -102,7 +109,7 @@ A repository that is not selected stays unreadable, even for CairnML.
 ### 5. Add the App to CairnML
 
 1. In the CairnML web app open **Settings → Access**. Click the round **+** button at the top right of the page; it has no label, and its tooltip is **Add credential**.
-2. Enter a **Name**, for example `my github app`, and the **App ID**. Leave **API address** empty for github.com.
+2. Enter a **Name**, for example `my github app`, and the **App ID**. Leave **API address** empty for github.com. **GitHub Enterprise:** enter the API address of your server, `https://<host>/api/v3`; without it CairnML asks github.com about an App that lives on your server and the key is refused.
 3. Choose the `.pem` file and click **Add credential**.
 
 CairnML checks the key with GitHub before it saves anything. If you are an admin, the dialog also asks who may use the credential: choose **Only me**.
@@ -114,23 +121,26 @@ Check: the credential is listed with a working status. In the terminal, `cairnml
 The App is installed on the repository, but CairnML does not yet know which credential to read it with. That is the assignment.
 
 1. Open **Datasets** in the side bar (its page is titled **Repositories & Datasets**) and click the round **+** button at the top right (tooltip **Add**). It opens **Add repository or dataset**.
-2. Choose the type **Code repository**, enter `https://github.com/<your-user>/cairnml-private-demo`, choose the project **examples**, and choose your credential (or assign it in the next steps). Click **Add**.
+2. Choose the type **Code repository**, enter `https://github.com/<your-user>/cairnml-private-demo` (on GitHub Enterprise `https://<host>/<your-user>/cairnml-private-demo`), choose the project **examples**, and choose your credential (or assign it in the next steps). Click **Add**.
 3. The new row has a red closed lock in the **Access** column while no credential is assigned: CairnML cannot read a private repository without one. Open its row and, in the **Credentials** table of the side panel, click the lock button **Assign credentials** (the **Project** column already lists `examples`).
 4. Choose your credential and click **Set credential**.
 
 CairnML asks GitHub for a read token for the repository with your App. This only works if the App is installed on it, so a credential that cannot read the repository is refused with the reason.
 
+The assignment is the only thing that lets CairnML read a private repository. No credential is picked for you because of the repository's host or name, and a credential that an admin added for everyone is used only on the repositories you assign it to. This is the same on GitHub Enterprise: assign the App there too. A public repository needs no credential at all.
+
 Check: the **Access** lock is now green and open, and the **Credentials** table has one row with your credential, you as **Owner**, the project `examples` and the green lock. **Check now** (the refresh button of the row) confirms it again.
 
 What else the page shows: every record has a short **ID**; **Added by** names who listed it; **Visibility** shows one person (not shared: only you and the projects that use it see it) or several (shared by the admin with every user). The credential is yours: it is assigned to you, not to the project, so other users' rows in the table are read-only, and only you can change or delete yours. A repository that a project lists cannot be deleted (its trash button is disabled and says why): take it out of the project first.
 
-In the terminal: `cairnml repository add https://github.com/<your-user>/cairnml-private-demo --type code --project <project-id> --credential <credential-id>`, then `cairnml repository list` shows how each repository is read. The same list is under **project settings → Repositories** of the project.
+In the terminal: `cairnml repository add https://github.com/<your-user>/cairnml-private-demo --type code --project <project-id> --credential <credential-id>` (on GitHub Enterprise, the repository address on your server), then `cairnml repository list` shows how each repository is read. The same list is under **project settings → Repositories** of the project.
 
 ## Troubleshooting
 
 - **`the GitHub App … is not installed on …`:** step 4 is missing, or the App is installed on another account.
 - **`You have no credentials to choose from`:** step 5 is missing.
-- **The key is refused:** the App ID and the `.pem` belong to different Apps, or the App is on a GitHub Enterprise server (fill in **API address**).
+- **The key is refused:** the App ID and the `.pem` belong to different Apps, or the App is on a GitHub Enterprise server and **API address** is empty or wrong (`https://<host>/api/v3`).
+- **The repository is red although the App exists:** the App is not assigned to this repository (step 6). A credential in the list is not used until it is assigned.
 - **There is no lock button:** the lock assigns *your own* credential, so it is on your row of the Credentials table only. Other users' rows are read-only.
 
 ## Next steps
