@@ -32,6 +32,8 @@ What you will learn:
 
 > [!CAUTION]
 > **Install the GitHub App on every private repository you use.** CairnML can only read (and, for datasets, write) a private repository if your GitHub App is installed on it. Whenever an example creates a repository (`cairnml-private-demo` in Example 3, `greenhouse-data` in Example 6), add it under GitHub → **Settings → Applications → Installed GitHub Apps → Configure → Repository access**, unless it is already installed there. A red **Access** lock or the message `the GitHub App … is not installed on …` means this step is missing.
+>
+> **Assign the credential to every private repository.** A credential in the list is used only on the repositories it is assigned to: CairnML picks nothing by host or by name, and a public repository needs none. On a **GitHub Enterprise server** the steps are the same, with the App made on that server and its **API address** (`https://<host>/api/v3`) filled in: see the notes in [Example 3](examples/03-private-code-and-credentials).
 
 > The examples create real things on GitHub: private repositories, a GitHub App and commits. We do this only to get through the examples. Everything can be cleaned up afterwards: delete the repositories `cairnml-private-demo` and `greenhouse-data` on GitHub and in your folders, delete the GitHub App, and remove its credential under **Settings → Access** in the web app. In the web app, a repository that a project lists cannot be deleted: delete the project's tasks and the project first, or take the repository out of the project's settings, then delete it under **Repositories & Datasets**.
 
