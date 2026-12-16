@@ -32,3 +32,6 @@
 ## Result (2026-11-22, fresh stack, SDK from main plus the fixes of the same day)
 - PASS: two runs without `--seed` recorded different seeds (517533234 and 1039215867) and different `loss` curves (sums 2.982 and 2.957); two runs with `--seed 7` recorded the same seed and identical curves (sum 2.943). `--seed 0` is honoured (checked with the stub probe).
 - Before the change every run without `--seed` used seed 1571306751, because `Task.init` seeds the global generator with 1337.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: plain runs got different seeds, `--seed 7` runs the same seed; the changed run recorded a 720-character uncommitted diff, the others none.

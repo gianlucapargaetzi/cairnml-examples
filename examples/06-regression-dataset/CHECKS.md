@@ -27,3 +27,6 @@ Needs the GitHub App installed on the **new** repository `greenhouse-data` (step
 
 ## Result (2026-11-12, fresh stack)
 PASS. Push of c31a20e (2500 samples, train 2000 / test 500) with the App (Contents and Workflows write). `doctor` first failed on auto-merge and branch protection, as documented; after enabling both: "No problems found". `check` passes. Task `greenhouse dataset read` has repo, commit, content hash `f82af0ad…​.dir`, storage `s3`. DB: repository (role dataset, state ok), assignment with App and `last_used`, share `projects`/`inherited`/`run_id` to `examples`. UI: row with green open lock, one-person Visibility, credentials table with project badge `examples`, Runs tab lists the task. Note: the dataset is published with `REPO=https://github.com/gianlucapargaetzi/greenhouse-data.git COMMIT=c31a20e50b572882d8d2a0f3e25df450edde22ab`.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS on the existing `greenhouse-data`: `cairnml dataset doctor` reported no problems; `read_dataset.py` read 2500 samples at the recorded commit. Creating and pushing the repository was not repeated.

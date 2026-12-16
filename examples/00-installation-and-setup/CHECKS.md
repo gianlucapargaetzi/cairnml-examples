@@ -27,3 +27,6 @@
 
 ## Result (2026-11-22, README wording)
 - The sign-in page, the icon-only sidebar, the Dashboard with the welcome and What's new dialogs, the "+" Add credential button, Task actions (Clone, Enqueue) and the Import dialog were observed on 2026-11-21 on the same web build (cairnml-web 21228b9) with screenshots; the General-versus-Args statement of Example 4 was run on 2026-11-22: a clone with only `Args/epochs` changed ran 1 epoch, one with only `General/epochs` changed ran 2 epochs. `cairnml-agent daemon --help` lists `--gpus` and `--cpu-only`.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: `cairnml init --device` enrolled the laptop, `whoami` and `doctor` ok (queues warn until an agent runs). Server 0e868fc9, web 79aec16f, SDK 50e39a79; `github.zhaw.ch` with the existing `cairnml-private-demo` and `greenhouse-data`; the server already held the data of earlier walks, so counts and "fresh stack" items were not compared.

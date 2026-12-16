@@ -28,3 +28,6 @@
 - Found and fixed (server): the SDK asked `repositories.git_token` for the registry *before* any record existed and got "no such repository". A public repository nobody listed yet now gets a token-less answer (no record is made; the run lists it when it records its datasets). A private one is still refused with the hint.
 - Found and fixed (example): the adapter pins `huggingface_hub==1.7.1` and `pyarrow==23.0.1` and the SDK refuses other versions; `requirements.txt` now pins both. Example 2 installs a newer pyarrow, so run `pip install -r requirements.txt` of this example first.
 - Observed: a run that fails before recording its parameters leaves a Failed task and no registry record.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: `python train.py --epochs 3` read the public registry, completed, validation accuracy 0.73.

@@ -21,3 +21,6 @@ PASS. Two tasks `reports and plots` (Completed): epochs 30 / hidden 32 (test MAE
 
 ## Result (2026-11-24, fresh stack, SDK 0.0.9 from main)
 PASS for the residuals plot (cairnml-examples#26). Defaults (30 epochs, hidden 32), dataset `greenhouse-data` at `734ceea`: the **residuals** plot has 20 bars, heights all >= 0 and adding up to 500 (the `Test set: 500 rows` line), labels `-1.30` to `1.78` in steps of about 0.16 (bin centres between the smallest residual -1.377 and the largest 1.861), the tallest bar centred at 0.16 kWh (bin width 0.162), mean residual +0.105 kWh, standard deviation of the residuals 0.546 kWh. The weaker model (`--epochs 3 --hidden 8`) has 20 bars adding up to 500 with labels `-4.01` to `3.37`, mean residual +0.058 kWh and a larger standard deviation, 1.234 kWh, so its histogram is wider, as the README says. Before the change the same plot had 500 bars (x axis 0, 1, 2, ... the row index), heights adding up to 52.45 and a smallest height of -1.38.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: both runs (`--epochs 5` and `--epochs 60 --hidden 64`) completed, exit 0.

@@ -29,7 +29,7 @@ flowchart LR
     work -->|"takes the job"| queue
 ```
 
-The agent runs the **commit the run recorded**, not what is on your disk, so the code must be pushed. It clones the private repository with the credential from [Example 3](../03-private-code-and-credentials). The agent holds no Git credentials of its own: for each job the server gives it a short-lived read token for that repository, made with the credential assigned to it by the project's owner (you), or with yours when you run in somebody else's project and its owner has assigned none (CairnML then warns). A private repository with no credential assigned fails the job with the reason; a public one is cloned without a credential. The agent never uses ssh: an `origin` in ssh form (also on a GitHub Enterprise server) is turned into https and the token is asked of the server.
+The agent runs the **commit the run recorded**, not what is on your disk, so the code must be pushed. It clones the private repository with the credential from [Example 3](../03-private-code-and-credentials). The agent holds no Git credentials of its own: for each job the server gives it a short-lived read token for that repository, made with the credential assigned to it by the project's owner (you), or with yours when you run in somebody else's project and its owner has assigned none (CairnML then warns). A private repository with no credential assigned is refused when the job is queued: the task is **Failed** with the reason, and no agent sees it; a public one is cloned without a credential. The agent never uses ssh: an `origin` in ssh form (also on a GitHub Enterprise server) is turned into https and the token is asked of the server.
 
 ## Prerequisites
 
@@ -127,15 +127,16 @@ The copy runs like the first one, from the same repository and commit, with your
 
 1. In **Repositories & Datasets**, open the row of `cairnml-private-demo` and, in its **Credentials** table, delete your own row (the trash button), or run `cairnml repository unassign https://github.com/<your-user>/cairnml-private-demo`. The **Access** lock turns red and closed.
 2. Clone the task and enqueue it. The web app stops you with **Credentials not assigned**: the repository is private and no credential is assigned to it.
-   From the command line the queue command still returns normally. CairnML records the task as **Failed** at once, with the reason in its status, so look at the task in the web app rather than at the terminal.
-3. Click **Assign credentials**, choose your credential and click **Set credential**. The enqueue then goes on by itself: the task goes to **Pending** and runs.
+   From the command line, `python train.py --queue <queue>` creates the task, prints `CairnML could not queue the job: <reason>` followed by `Task page: <address>`, and exits with status 1. CairnML records the task as **Failed** at once, with the reason in its status (`access refused`), and does not put it in any queue. Open the task page to see **Failed** and, under **Execution → Source code**, the repository with a red lock.
+3. In the web app, click **Assign credentials**, choose your credential and click **Set credential**. The enqueue then goes on by itself: the task goes to **Pending** and runs. A task that the command line already refused stays **Failed**: clone it and enqueue the copy.
 
 ## Troubleshooting
 
 - **`Could not find queue named "..."`:** the name is not the exact name of a queue. The message lists the queues you can use and the closest one. An agent's queue is its machine name plus a suffix. The task is shown as **Failed**, with that message as the reason, and is not put in any queue.
 - **`requires a different Python` while the job starts:** the image has a Python older than 3.9. Use an image with a newer Python, with `--image`.
 - **The task stays Pending:** no agent serves that queue. An agent serves only the queue that was made for it when it was enrolled, so use that name under **Agents & Queues → Queues**, and check that `daemon` is still running.
-- **The task fails at the start with a repository error:** the credential is missing, or the App is no longer installed on the repository. Check the status in **Repositories & Datasets** and the message of the failed task.
+- **`CairnML could not queue the job: ...` and the task is Failed:** the enqueue was refused because the repository is private and no credential is assigned. Assign a credential (Example 3, step 6) or install the App on the repository, then clone the task and enqueue the copy.
+- **The task fails at the start with a repository error:** the credential was removed, or the App was taken off the repository, after the task was queued. Check the status in **Repositories & Datasets** and the message of the failed task.
 - **The agent cannot find the commit:** it was not pushed. Run `git push`, then run again.
 - **`unrecognized arguments: --queue`:** the folder was made from an older `train.py`. Make it again with Example 3.
 
