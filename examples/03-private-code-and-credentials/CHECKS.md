@@ -17,7 +17,7 @@ Needs your GitHub account and the GitHub App steps by hand (steps 3 and 4).
 - [ ] **Repositories & Datasets → Add repository or dataset**: type **Code repository**, the address, project examples. The new row has the type **Code**, **Added by** you, **Visibility** one person, an 8-character **ID**, and a **red closed** Access lock while nothing is assigned.
 - [ ] Side panel → **Credentials**: one **empty** row (App "–", Owner you, Project `examples`, red lock) with only the lock button.
 - [ ] Assign your credential: the Access lock turns **green open**; the Credentials table has one row (your App, you, `examples`, green lock, **Last used** filled after **Check now**).
-- [ ] **Check now** reports the repository as readable. Assigning a credential that cannot read it is refused with the reason.
+- [ ] **Check now** reports the repository as readable. Assigning a credential of an App that is **not installed** on the repository is saved, not refused: the Access lock stays **red closed**, the side panel shows **Access refused** and the reason (`The assigned credential cannot read it: ... the GitHub App ... is not installed on ...`), and `cairnml repository list` shows READ AS `not readable`. After the App is installed, **Check now** turns the lock green.
 - [ ] The row's **trash is disabled** (the project `examples` lists it) and its tooltip says so. **More → Make shared** opens the share dialog (it explains that a shared repository is read with a company credential, and there is none yet).
 - [ ] **Project settings → Repositories** of `examples` lists it with the green lock and "Added by" you.
 
@@ -41,3 +41,8 @@ Needs your GitHub account and the GitHub App steps by hand (steps 3 and 4).
 - Found: the add-credential dialog showed a generic message instead of the server's reason ("GitHub did not accept this App ID or key"); fixed for all repository and credential dialogs.
 - Found: `cairnml-private-demo` existed on GitHub but was **empty** (never pushed). Step 2 of the README has to be done, or the next example fails; the enqueue check then said "GitHub could not be reached" (GitHub answers 409 for an empty repository): now it reports no commit instead.
 - Found: `cairnml repository check` said "the project's owner has none assigned" outside any project; the fallback wording and warning now apply only inside a project.
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: both repositories read with `zhaw test app` (`cairnml repository list` READ AS `credential`).
+- Seen: assigning the App to a private repository it is **not installed on** (a third repository of the same account) is saved, `cairnml repository add` exits 0 and prints `not readable (The assigned credential cannot read it: ... the GitHub App ... is not installed on ...)`; the list lock is red, the side panel shows **Access refused** with the same reason, and the Credentials row has a red lock.
+- Not checked in this walk: **Check now** after installing the App on that repository.

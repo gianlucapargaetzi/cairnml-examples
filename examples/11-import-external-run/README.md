@@ -99,6 +99,7 @@ Compare the imported task with the baseline of [Example 8](../08-hyperparameter-
 
 - **`missing columns`:** the legacy log lacks one of the four columns. Change the names in `COLUMNS` in `export_to_cairnml.py`.
 - **`project is empty`:** add `--project examples`, which the importer requires.
+- **The task is not in the project you expected:** the importer looks the project up by name among the projects you may write to, yours first, so another user's project of the same name does not get in the way. A project id (its full id, as in the address of the project page) is accepted instead of the name: `--project <project-id>`.
 - **`no weights/ folder`:** the run has no checkpoints, so no model is imported. The scalars still import.
 
 ## Data

@@ -125,7 +125,7 @@ The App is installed on the repository, but CairnML does not yet know which cred
 3. The new row has a red closed lock in the **Access** column while no credential is assigned: CairnML cannot read a private repository without one. Open its row and, in the **Credentials** table of the side panel, click the lock button **Assign credentials** (the **Project** column already lists `examples`).
 4. Choose your credential and click **Set credential**.
 
-CairnML asks GitHub for a read token for the repository with your App. This only works if the App is installed on it, so a credential that cannot read the repository is refused with the reason.
+CairnML asks GitHub for a read token for the repository with your App. This only works if the App is installed on it. A credential that cannot read the repository is still saved, but the **Access** lock stays red and closed, and the side panel and `cairnml repository list` show the reason, for example `The assigned credential cannot read it: ... the GitHub App ... is not installed on ...`. Install the App on the repository (step 4), then click **Check now** (or run `cairnml repository check <repository>`): the lock turns green.
 
 The assignment is the only thing that lets CairnML read a private repository. No credential is picked for you because of the repository's host or name, and a credential that an admin added for everyone is used only on the repositories you assign it to. This is the same on GitHub Enterprise: assign the App there too. A public repository needs no credential at all.
 
@@ -140,6 +140,7 @@ In the terminal: `cairnml repository add https://github.com/<your-user>/cairnml-
 - **`the GitHub App … is not installed on …`:** step 4 is missing, or the App is installed on another account.
 - **`You have no credentials to choose from`:** step 5 is missing.
 - **The key is refused:** the App ID and the `.pem` belong to different Apps, or the App is on a GitHub Enterprise server and **API address** is empty or wrong (`https://<host>/api/v3`).
+- **The lock is red right after assigning:** the assignment is saved, but the App cannot read the repository. Read the reason in the side panel (`the GitHub App … is not installed on …` means step 4 is missing), install the App on the repository, then **Check now**.
 - **The repository is red although the App exists:** the App is not assigned to this repository (step 6). A credential in the list is not used until it is assigned.
 - **There is no lock button:** the lock assigns *your own* credential, so it is on your row of the Credentials table only. Other users' rows are read-only.
 

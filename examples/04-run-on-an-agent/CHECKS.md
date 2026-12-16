@@ -12,7 +12,8 @@ The agent runs on **this machine**, installed from the local checkout (see `../C
 - [ ] Project **examples**: the task goes **Pending → Running → Completed**; **Execution → Source code** shows the private repository, the recorded commit and a **green open** lock.
 - [ ] **Repositories & Datasets**: the credentials row of `cairnml-private-demo` shows **Last used** updated by the job's token.
 - [ ] Clone the task (Draft) and **Enqueue** it in the web app: it runs the same commit.
-- [ ] Step 5: delete **your** credential row; the Access lock turns red closed; enqueueing a clone opens **Credentials not assigned** with **Assign credentials**; after assigning, enqueue runs. A task of a repository nobody can read becomes **Failed** (not Aborted) with the reason.
+- [ ] Step 5: delete **your** credential row; the Access lock turns red closed; enqueueing a clone opens **Credentials not assigned** with **Assign credentials**; after assigning, enqueue runs.
+- [ ] Step 5, command line: with the credential unassigned, `python train.py --queue <queue>` prints `CairnML could not queue the job: ...` and the `Task page:` line and exits 1; the task is **Failed**, has no queue, and its status reason is `access refused`; **Execution → Source code** shows the red lock **Access refused**.
 - [ ] `--image python:3.12-slim` runs the job in that image.
 
 ## Database
@@ -29,3 +30,7 @@ The agent runs on **this machine**, installed from the local checkout (see `../C
 - PASS step 5: deleting your credential row turns the lock red (`Access refused`); enqueueing a clone opens **Credentials not assigned** and stops; **Assign credentials** assigns and the enqueue continues by itself (README adjusted: no second enqueue).
 - Found: the very first enqueue (empty GitHub repository) said "GitHub could not be reached"; now it says there is no commit.
 - Note: the Enqueue dialog's queue field starts at `default`; choosing the agent's queue is part of the step (a task left in `default` stays Pending forever).
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: the agent took the run from the command line (`--image python:3.12-slim`), the `origin` in ssh form (`git@github.zhaw.ch:...`) was cloned over https, the daemon log holds no token, the task completed. The clone enqueued in the web app ran the same commit and completed.
+- PASS step 5: after `cairnml repository unassign`, `python train.py --queue <queue>` printed `CairnML could not queue the job: ...` and `Task page:` and exited 1; the task is Failed, has no queue, status reason `access refused`. Enqueueing a clone in the web app opened **Credentials not assigned**; **Assign credentials** assigned and the enqueue went on by itself.

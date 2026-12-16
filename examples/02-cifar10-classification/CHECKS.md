@@ -18,3 +18,6 @@
 
 ## Result (2026-11-12)
 - PASS: `python train.py --epochs 3` completed; validation accuracy 0.74, one artifact (the weights), the arguments in `hyperparams.Args`; no new repository record (still only the examples checkout).
+
+## Result (2026-12-16, re-walk on a GitHub Enterprise server)
+- PASS: `python train.py --epochs 3` completed, validation accuracy 0.74, exit 0.
